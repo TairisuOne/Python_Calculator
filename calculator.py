@@ -2,30 +2,42 @@
 
 import time
 
-num1 = int(input("Enter a number: "))
+while True:
 
-choose_operation = input("Operation Type (+, -, /, *): ")
+    num1 = int(input("Enter a number: "))
 
-num2 = int(input("Enter a number: "))
+    choose_operation = input("Operation Type (+, -, /, *): ")
 
-# conditional statements blocks to decide which operation runs
+    num2 = int(input("Enter a number: "))
 
-if choose_operation == "+":
-    result = num1 + num2
+    # conditional statements blocks to decide which operation runs
 
-elif choose_operation == "-":
-    result = num1 - num2
+    if choose_operation == "+":
+        result = num1 + num2
 
-elif choose_operation == "/":
-    try:
-        result = num1 / num2
+    elif choose_operation == "-":
+        result = num1 - num2
+
+    elif choose_operation == "/":
+        try:
+            result = num1 / num2
+        
+        except ZeroDivisionError:
+            result = "Error: Cannot divide by zero"
+
+    elif choose_operation == "*":
+        result = num1 * num2
     
-    except ZeroDivisionError:
-        result = "Error: Cannot divide by zero"
+    else:
+        result = "Invalid Operation"
 
-elif choose_operation == "*":
-    result = num1 * num2
+    print("Running Operation Calculator.....")
+    time.sleep(2) # delays the next set of code instructions by 2 sec.
+    print(f"Answer: {num1} {choose_operation} {num2} = {result}")
 
-print("Running Operation Calculator.....")
-time.sleep(2) # delays the next set of code instructions by 2 sec.
-print(f"Answer: {num1} {choose_operation} {num2} = {result}")
+    # used to exit the loop if the user types quit with case-insensitive prompt
+    exit_loop = input("Type 'quit' if you want to exit, anything else to continue: ").lower()
+
+    if exit_loop == "quit":
+        break
+   
