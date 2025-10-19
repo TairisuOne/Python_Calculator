@@ -10,11 +10,12 @@ while True:
     except ValueError:
 
         print("Enter a valid number")
-        continue
+        continue # the program starts back to the start of the WHILE LOOP
 
     choose_operation = input("Operation Type (+, -, /, *): ")
 
     # conditional statements blocks to decide which operation runs
+    # operations here...
 
     if choose_operation == "+":
         result = num1 + num2
