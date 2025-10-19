@@ -3,12 +3,16 @@
 import time
 
 while True:
+    # error handling 'try' and 'except' to check for correct value i.e Number
+    try:
+        num1 = int(input("Enter a number: "))
+        num2 = int(input("Enter a number: "))
+    except ValueError:
 
-    num1 = int(input("Enter a number: "))
+        print("Enter a valid number")
+        continue
 
     choose_operation = input("Operation Type (+, -, /, *): ")
-
-    num2 = int(input("Enter a number: "))
 
     # conditional statements blocks to decide which operation runs
 
