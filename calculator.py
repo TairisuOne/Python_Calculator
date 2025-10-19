@@ -17,8 +17,12 @@ elif choose_operation == "-":
     result = num1 - num2
 
 elif choose_operation == "/":
-    result = num1 / num2
+    try:
+        result = num1 / num2
     
+    except ZeroDivisionError:
+        result = "Error: Cannot divide by zero"
+
 elif choose_operation == "*":
     result = num1 * num2
 
